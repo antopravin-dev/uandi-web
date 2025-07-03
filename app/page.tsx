@@ -4,28 +4,24 @@ import { useState, useEffect } from 'react';
 import Layout from "./components/layout/Layout";
 import Image from "next/image";
 import cover1 from "./assets/images/cover1.jpg";
-// Import your other images here
 import cover2 from "./assets/images/cover2.jpg";
 // import cover3 from "./assets/images/cover3.jpg";
 
 export default function Home() {
-  // Array of images for the carousel
   const images = [
     cover1,
     cover2,
     // cover3,
-    // Add more images here
-  ];
+  ]
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Auto-slide functionality (optional)
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => 
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
-    }, 5000); // Change image every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [images.length]);
@@ -48,8 +44,7 @@ export default function Home() {
 
   return (
     <Layout>
-      <div className="relative w-full h-250 overflow-hidden rounded-lg">
-        {/* Main carousel container */}
+      <div className="relative w-full h-150 overflow-hidden rounded-lg">
         <div className="relative w-full h-full">
           {images.map((image, index) => (
             <div
@@ -62,7 +57,7 @@ export default function Home() {
                 src={image}
                 alt={`Slide ${index + 1}`}
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           ))}
