@@ -63,7 +63,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Navigation arrows */}
         <button
           onClick={goToPrevious}
           className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-all"
@@ -82,7 +81,6 @@ export default function Home() {
           </svg>
         </button>
 
-        {/* Dots indicator */}
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
           {images.map((_, index) => (
             <button
