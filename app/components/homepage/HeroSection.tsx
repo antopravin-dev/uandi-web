@@ -4,12 +4,15 @@ import { useState, useEffect } from 'react';
 import Image from "next/image";
 import cover1 from "../../assets/images/cover1.jpg";
 import cover2 from "../../assets/images/cover2.jpg";
+import cover3 from "../../assets/images/cover3.jpg";
+import cover4 from "../../assets/images/cover4.jpg";
 
 export default function HeroSection() {
     const images = [
-        cover1,
-        cover2,
-        // cover3,
+        // cover1,
+        // cover2,
+        cover4,
+        cover3,
     ]
     
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -45,7 +48,7 @@ export default function HeroSection() {
 
     return (
         <div 
-            className="relative w-full h-[80vh] min-h-[500px] overflow-hidden rounded-2xl shadow-2xl group"
+            className="relative w-full h-[80vh] min-h-[500px] overflow-hidden shadow-2xl group"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
