@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from "next/image";
+import Link from 'next/link';
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,7 +19,6 @@ export default function Header() {
     return (
         <>
             <style jsx>{`
-             
                 @keyframes sparkle {
                     0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
                     50% { opacity: 1; transform: scale(1) rotate(180deg); }
@@ -291,19 +291,19 @@ export default function Header() {
                     border: 1px solid rgba(255, 255, 255, 0.18);
                 }
             `}</style>
-            
+
             <header className="relative border-b border-gray-200/30 shadow-2xl sticky top-0 z-50" style={{ background: 'linear-gradient(135deg, #f8f9fa 0%, #fff8f8 50%, #fef9f9 100%)' }}>
                 <div className="max-w-7xl mx-auto px-6 lg:px-8">
                     <div className="flex justify-between items-center h-20">
                         {/* Logo */}
                         <div className="flex items-center space-x-3">
                             <div className="relative floating-logo">
-                                <Image 
-                                    className="object-contain" 
-                                    src="/logo.png" 
-                                    alt="U&I Logo" 
-                                    width={55} 
-                                    height={55} 
+                                <Image
+                                    className="object-contain"
+                                    src="/logo.png"
+                                    alt="U&I Logo"
+                                    width={55}
+                                    height={55}
                                 />
                             </div>
                             <div className="hidden md:block">
@@ -318,14 +318,14 @@ export default function Header() {
                         {/* Desktop Navigation */}
                         <nav className="hidden lg:flex items-center space-x-8">
                             {navItems.map((item, index) => (
-                                <a
+                                <Link
                                     key={index}
                                     href={item.href}
                                     className="relative text-gray-700 hover:text-[#cb0100] font-medium transition-all duration-300 group py-2"
                                 >
                                     {item.name}
                                     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#cb0100] to-[#2c3e50] transition-all duration-300 group-hover:w-full"></span>
-                                </a>
+                                </Link>
                             ))}
                         </nav>
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Playfair_Display, Poppins, Dancing_Script } from "next/font/google";
-import "./globals.css";
-import EnhancedFairyDustCursor from "./components/common/EnhancedFairyDustCursor";
+import "../globals.css";
+import EnhancedFairyDustCursor from "../components/common/EnhancedFairyDustCursor";
+import Layout from "../components/layout/Layout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +56,9 @@ export default function RootLayout({
         `}
       >
         <EnhancedFairyDustCursor />
-        {children}
+        <Layout>
+          {children}
+        </Layout>
       </body>
     </html>
   );
