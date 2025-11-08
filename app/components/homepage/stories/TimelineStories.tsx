@@ -29,18 +29,17 @@ export default function TimelineStories() {
             {roadmapData.map((milestone, index) => (
               <div
                 key={milestone.year}
-                className={`flex items-center ${
-                  index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                }`}
+                className={`flex items-center ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+                  }`}
               >
                 <div className="w-full lg:w-5/12">
                   <div className="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transform hover:-translate-y-1 transition">
                     <div className="flex items-start space-x-4">
-                      <img
+                      {/* <img
                         src={milestone.image}
                         alt={milestone.title}
                         className="w-16 h-16 rounded-full object-cover border-2 border-red-600"
-                      />
+                      /> */}
                       <div className="flex-1">
                         <h3 className="text-xl font-bold">{milestone.title}</h3>
                         <p className="text-sm text-gray-600">{milestone.year}</p>
@@ -73,9 +72,8 @@ export default function TimelineStories() {
                 {/* milestone details on right/left */}
                 <div className="w-full lg:w-5/12">
                   <div
-                    className={`p-4 rounded-lg ${
-                      index % 2 === 0 ? "bg-red-50 text-red-800" : "bg-blue-50 text-blue-800"
-                    }`}
+                    className={`p-4 rounded-lg ${index % 2 === 0 ? "bg-red-50 text-red-800" : "bg-blue-50 text-blue-800"
+                      }`}
                   >
                     <h4 className="font-semibold mb-2">Impact Summary</h4>
                     <p className="text-sm">{milestone.impact}</p>
