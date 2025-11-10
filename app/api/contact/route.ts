@@ -1,7 +1,11 @@
 // app/api/contact/route.js (App Router)
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY || '');
+function getResendClient() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return null;
+  return new Resend(key);
+}
 
 async function verifyRecaptcha(token: string): Promise<boolean> {
   try {
@@ -39,6 +43,16 @@ export async function POST(request: Request) {
       return Response.json(
         { error: 'All fields are required' },
         { status: 400 }
+      );
+    }
+
+    const resend = getResendClient();
+    if (!resend) {
+      // Don't throw during build or runtime when the key is missing — return an explicit error so Vercel shows it in logs
+      console.error('Resend API key is missing (process.env.RESEND_API_KEY)');
+      return Response.json(
+        { error: 'Email service not configured. Missing RESEND_API_KEY' },
+        { status: 500 }
       );
     }
 
