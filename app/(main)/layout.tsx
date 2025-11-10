@@ -4,6 +4,7 @@ import { Playfair_Display, Poppins, Dancing_Script } from "next/font/google";
 import "../globals.css";
 import EnhancedFairyDustCursor from "../components/common/EnhancedFairyDustCursor";
 import Layout from "../components/layout/Layout";
+import RecaptchaProvider from "../components/providers/RecaptchaProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,10 +56,12 @@ export default function RootLayout({
           antialiased
         `}
       >
-        <EnhancedFairyDustCursor />
-        <Layout>
-          {children}
-        </Layout>
+        <RecaptchaProvider>
+          <EnhancedFairyDustCursor />
+          <Layout>
+            {children}
+          </Layout>
+        </RecaptchaProvider>
       </body>
     </html>
   );
