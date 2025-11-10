@@ -145,7 +145,7 @@ export async function POST(request: Request) {
     if (error) {
       console.error('Resend error:', error);
       return Response.json(
-        { error: 'Failed to send email ' + error },
+        { error: 'Failed to send email ' + error.message },
         { status: 500 }
       );
     }
