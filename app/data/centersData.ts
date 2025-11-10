@@ -22,7 +22,6 @@ export const centers: LearningCenters[] = [
     stats: "120+ Children",
     established: "Since 1985",
     location: "Coimbatore, Tamil Nadu",
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d5024.013593176901!2d76.98829267504433!3d10.948225989211215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDU2JzUzLjYiTiA3NsKwNTknMjcuMSJF!5e1!3m2!1sen!2sin!4v1762769989956!5m2!1sen!2sin",
     programs: ["Education", "Healthcare", "Life Skills"],
     rating: 4.9
   },
@@ -35,7 +34,6 @@ export const centers: LearningCenters[] = [
     stats: "85+ Children",
     established: "Since 1992",
     location: "Coimbatore, Tamil Nadu",
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5023.047417691585!2d77.04583219999999!3d11.0050411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8571abe880d93%3A0x4f4a6fd61e292428!2sGovernment%20Boys%20Higher%20Secondary%20School!5e1!3m2!1sen!2sin!4v1762770110587!5m2!1sen!2sin",
     programs: ["Education", "Arts & Crafts", "Sports"],
     rating: 4.8
   },
@@ -48,7 +46,6 @@ export const centers: LearningCenters[] = [
     stats: "95+ Children",
     established: "Since 1978",
     location: "Coimbatore, Tamil Nadu",
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5023.338537432812!2d76.9715913!3d10.987952600000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8599f27d3299b%3A0x4f1647b69e7eede1!2sDon%20Bosco%20Anbu%20Illam%20Coimbatore!5e1!3m2!1sen!2sin!4v1762770394477!5m2!1sen!2sin",
     programs: ["Education", "Vocational Training", "Mentorship"],
     rating: 4.9
   },
@@ -61,7 +58,6 @@ export const centers: LearningCenters[] = [
     stats: "110+ Children",
     established: "Since 1988",
     location: "Coimbatore, Tamil Nadu",
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5022.3658338027935!2d76.984629!3d11.0449474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8586c53def029%3A0xf367f942e79a8f3f!2sMarialaya!5e1!3m2!1sen!2sin!4v1762769865090!5m2!1sen!2sin",
     programs: ["Education", "Counseling", "Recreation"],
     rating: 4.7
   },
@@ -74,7 +70,6 @@ export const centers: LearningCenters[] = [
     stats: "75+ Children",
     established: "Since 1995",
     location: "Coimbatore, Tamil Nadu",
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d5023.251472382335!2d76.838579!3d10.993065999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDU5JzM1LjAiTiA3NsKwNTAnMTguOSJF!5e1!3m2!1sen!2sin!4v1762770476328!5m2!1sen!2sin",
     programs: ["Education", "Special Needs Support", "Therapy"],
     rating: 4.8
   }

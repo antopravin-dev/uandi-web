@@ -74,26 +74,6 @@ export default async function CenterPage({ params }: PageProps) {
           </div>
         </div>
       </div>
-
-      {/* Location Map */}
-      {center.mapEmbedUrl && (
-        <div className="mt-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: '#2c3e50' }}>
-            Location
-          </h2>
-          <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-md">
-            <iframe
-              title={`${center.name} location`}
-              src={center.mapEmbedUrl}
-              width="100%"
-              height="420"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
