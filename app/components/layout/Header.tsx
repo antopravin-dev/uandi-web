@@ -2,9 +2,18 @@
 
 import { useState } from 'react';
 import Image from "next/image";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { contactInformation } from '@/app/data/contactData';
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const pathname = usePathname();
+    const applicationLink = contactInformation.applicationFormLink ?? '#';
+    const handleJoinClick = () => {
+        if (!contactInformation.applicationFormLink) return;
+        window.open(contactInformation.applicationFormLink, '_blank', 'noopener,noreferrer');
+    };
 
     const navItems = [
         { name: 'Home', href: '/' },
@@ -15,10 +24,14 @@ export default function Header() {
         { name: 'Contact', href: '/contact' }
     ];
 
+    const isActive = (href: string) => {
+        if (href === '/') return pathname === '/';
+        return pathname?.startsWith(href);
+    };
+
     return (
         <>
             <style jsx>{`
-             
                 @keyframes sparkle {
                     0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
                     50% { opacity: 1; transform: scale(1) rotate(180deg); }
@@ -291,47 +304,59 @@ export default function Header() {
                     border: 1px solid rgba(255, 255, 255, 0.18);
                 }
             `}</style>
-            
+
             <header className="relative border-b border-gray-200/30 shadow-2xl sticky top-0 z-50" style={{ background: 'linear-gradient(135deg, #f8f9fa 0%, #fff8f8 50%, #fef9f9 100%)' }}>
                 <div className="max-w-7xl mx-auto px-6 lg:px-8">
                     <div className="flex justify-between items-center h-20">
                         {/* Logo */}
                         <div className="flex items-center space-x-3">
-                            <div className="relative floating-logo">
-                                <Image 
-                                    className="object-contain" 
-                                    src="/logo.png" 
-                                    alt="U&I Logo" 
-                                    width={55} 
-                                    height={55} 
-                                />
-                            </div>
-                            <div className="hidden md:block">
-                                <h1 className="text-3xl font-bold tracking-wide cursor-pointer group relative">
-                                    <span className="logo-title inline-block">
-                                        Coimbatore
-                                    </span>
-                                </h1>
-                            </div>
+                            <Link href="/" className="flex items-center space-x-3">
+                                <div className="relative floating-logo">
+                                    <Image
+                                        className="object-contain"
+                                        src="/logo.png"
+                                        alt="U&I Logo"
+                                        width={55}
+                                        height={55}
+                                    />
+                                </div>
+                                <div className="hidden md:block">
+                                    <h1 className="text-3xl font-bold tracking-wide cursor-pointer group relative">
+                                        <span className="logo-title inline-block">
+                                            Coimbatore
+                                        </span>
+                                    </h1>
+                                </div>
+                            </Link>
                         </div>
 
                         {/* Desktop Navigation */}
                         <nav className="hidden lg:flex items-center space-x-8">
                             {navItems.map((item, index) => (
-                                <a
+                                <Link
                                     key={index}
                                     href={item.href}
-                                    className="relative text-gray-700 hover:text-[#cb0100] font-medium transition-all duration-300 group py-2"
+                                    className={`relative font-medium transition-all duration-300 group py-2 ${isActive(item.href)
+                                        ? 'text-[#cb0100]'
+                                        : 'text-gray-700 hover:text-[#cb0100]'
+                                        }`}
                                 >
                                     {item.name}
-                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#cb0100] to-[#2c3e50] transition-all duration-300 group-hover:w-full"></span>
-                                </a>
+                                    <span
+                                        className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#cb0100] to-[#2c3e50] transition-all duration-300 ${isActive(item.href) ? 'w-full' : 'w-0 group-hover:w-full'
+                                            }`}
+                                    ></span>
+                                </Link>
                             ))}
                         </nav>
 
                         {/* Enhanced CTA Button */}
                         <div className="hidden md:flex items-center space-x-4">
-                            <button className="join-button text-white px-6 py-2.5 rounded-full">
+                            <button
+                                type="button"
+                                onClick={handleJoinClick}
+                                className="join-button text-white px-6 py-2.5 rounded-full"
+                            >
                                 Join Us
                             </button>
                         </div>
@@ -356,17 +381,27 @@ export default function Header() {
                     <div className={`lg:hidden overflow-hidden transition-all duration-500 ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
                         <div className="py-4 space-y-3 border-t border-gray-200/30 backdrop-blur-sm">
                             {navItems.map((item, index) => (
-                                <a
+                                <Link
                                     key={index}
                                     href={item.href}
-                                    className="block px-4 py-3 text-gray-700 hover:text-[#cb0100] hover:bg-gray-50 rounded-lg transition-all duration-200 font-medium"
+                                    className={`block px-4 py-3 rounded-lg transition-all duration-200 font-medium ${isActive(item.href)
+                                        ? 'text-[#cb0100] bg-gray-50'
+                                        : 'text-gray-700 hover:text-[#cb0100] hover:bg-gray-50'
+                                        }`}
                                     onClick={() => setIsMenuOpen(false)}
                                 >
                                     {item.name}
-                                </a>
+                                </Link>
                             ))}
                             <div className="px-4 pt-4">
-                                <button className="join-button w-full text-white px-5 py-2.5 rounded-full">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        handleJoinClick();
+                                        setIsMenuOpen(false);
+                                    }}
+                                    className="join-button w-full text-white px-5 py-2.5 rounded-full inline-flex justify-center"
+                                >
                                     Join Us
                                 </button>
                             </div>
