@@ -2,8 +2,12 @@
 
 import { BookOpen, Target, Clock, Users, CheckCircle, GraduationCap } from "lucide-react";
 import { levelsData } from "../../data/levelsData";
+import { useState } from "react";
+import GradientModal from "../../components/common/GradientModal";
 
 export default function ProgramsPage() {
+  const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case "Beginner":
@@ -18,9 +22,9 @@ export default function ProgramsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50/30">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 via-white to-red-50/30">
       {/* Hero Section */}
-      <section className="relative py-20 px-6 overflow-hidden">
+      <section className="relative pt-20 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1
@@ -47,10 +51,11 @@ export default function ProgramsPage() {
             {levelsData.map((level) => (
               <div
                 key={level.id}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden"
+                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden cursor-pointer"
                 style={{
                   border: "1px solid rgba(203, 1, 0, 0.1)"
                 }}
+                onClick={() => setSelectedLevelId(level.id)}
               >
                 {/* Header with Icon */}
                 <div
@@ -105,7 +110,7 @@ export default function ProgramsPage() {
                     <ul className="space-y-2">
                       {level.learningObjectives.slice(0, 3).map((objective, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                          <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: level.color }} />
+                          <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: level.color }} />
                           <span>{objective}</span>
                         </li>
                       ))}
@@ -113,7 +118,7 @@ export default function ProgramsPage() {
                   </div>
 
                   {/* Materials Count */}
-                  <div className="mb-6 p-4 rounded-lg"
+                  <div className="p-4 rounded-lg"
                     style={{
                       background: "linear-gradient(135deg, rgba(203, 1, 0, 0.05), rgba(44, 62, 80, 0.05))"
                     }}
@@ -130,7 +135,7 @@ export default function ProgramsPage() {
                   </div>
 
                   {/* CTA Button */}
-                  <button
+                  {/* <button
                     className="w-full py-2.5 rounded-lg text-white font-semibold transition-all duration-300 hover:scale-105"
                     style={{
                       background: `linear-gradient(135deg, ${level.color}, ${level.color}dd)`,
@@ -146,13 +151,72 @@ export default function ProgramsPage() {
                     }}
                   >
                     Explore Program
-                  </button>
+                  </button> */}
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Modal for selected program */}
+      {selectedLevelId !== null && (() => {
+        const level = levelsData.find(l => l.id === selectedLevelId)!;
+        return (
+          <GradientModal
+            isOpen={true}
+            onClose={() => setSelectedLevelId(null)}
+            headerBg={`linear-gradient(135deg, ${level.color}, ${level.color}dd)`}
+            icon={level.icon}
+            title={level.name}
+            subtitle={`${level.childrenCount} children currently enrolled • ${level.duration}`}
+            accentColor={level.color}
+          >
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-3">Overview</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{level.description}</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-3">Learning Objectives</h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {level.learningObjectives.map((objective, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: level.color }} />
+                    <span>{objective}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800 mb-3">Materials</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {level.materials.map((m) => (
+                  <div key={m.id} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div className="flex items-center gap-2 mb-2">
+                      <BookOpen className="w-4 h-4" />
+                      <span
+                        className="px-2 py-1 rounded text-xs font-medium text-white"
+                        style={{ backgroundColor: level.color }}
+                      >
+                        {m.type}
+                      </span>
+                    </div>
+                    <div className="text-sm font-medium text-gray-800 mb-1">{m.title}</div>
+                    <div className="text-xs text-gray-600 mb-3">{m.description}</div>
+                    <button
+                      className="text-xs font-medium text-white px-3 py-1 rounded-md hover:opacity-90 transition-opacity"
+                      style={{ backgroundColor: level.color }}
+                      onClick={() => window.open(m.downloadUrl, "_blank")}
+                    >
+                      Download
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </GradientModal>
+        );
+      })()}
 
       {/* How It Works Section */}
       <section className="py-16 px-6 bg-white">

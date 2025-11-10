@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MapPin, Clock, Send, MessageSquare, User, FileText } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, MessageSquare, User, FileText, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { contactInformation } from "@/app/data/contactData";
+
+const socialIcons = [
+  { key: "instagram", label: "Instagram", icon: Instagram },
+  { key: "facebook", label: "Facebook", icon: Facebook },
+  { key: "linkedin", label: "LinkedIn", icon: Linkedin },
+  { key: "youtube", label: "YouTube", icon: Youtube }
+] as const;
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -28,9 +36,9 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50/30">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 via-white to-red-50/30">
       {/* Hero Section */}
-      <section className="relative py-20 px-6 overflow-hidden">
+      <section className="relative pt-20 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1
@@ -53,9 +61,9 @@ export default function ContactPage() {
       {/* Contact Section */}
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div>
+          <div className="max-w-3xl mx-auto">
+            {/* Contact Form Only */}
+            <div className="w-full">
               <div className="mb-8">
                 <h2
                   className="text-3xl font-bold mb-2"
@@ -157,187 +165,33 @@ export default function ContactPage() {
                 </button>
               </form>
             </div>
-
-            {/* Contact Information */}
-            <div>
-              <div className="mb-8">
-                <h2
-                  className="text-3xl font-bold mb-2"
-                  style={{
-                    color: "#2c3e50"
-                  }}
-                >
-                  Contact Information
-                </h2>
-                <div className="w-24 h-1"
-                  style={{
-                    background: "linear-gradient(90deg, #cb0100, #2c3e50)"
-                  }}
-                />
+            {/* Official Social Media */}
+            <div className="mt-12">
+              <div className="flex items-center justify-between">
+                <div className="h-px flex-1 bg-gray-200" />
+                <span className="px-4 text-sm font-medium text-gray-500">Follow U&I</span>
+                <div className="h-px flex-1 bg-gray-200" />
               </div>
-              <div className="space-y-6">
-                <div className="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(203, 1, 0, 0.05), rgba(203, 1, 0, 0.02))",
-                    border: "1px solid rgba(203, 1, 0, 0.1)"
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-full"
-                      style={{
-                        background: "linear-gradient(135deg, #cb0100, #a50100)"
-                      }}
+              <div className="mt-6 flex items-center justify-center gap-4">
+                {socialIcons.map(({ key, label, icon: Icon }) => {
+                  const href = contactInformation.socials[key];
+                  if (!href) return null;
+                  return (
+                    <a
+                      key={key}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`U&I on ${label}`}
+                      className="p-3 rounded-full border border-gray-200 transition-transform duration-300 hover:scale-110 hover:shadow-md hover:border-[#cb0100]"
+                      style={{ background: "linear-gradient(135deg, rgba(203,1,0,0.05), rgba(44,62,80,0.05))" }}
                     >
-                      <Mail className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1" style={{ color: "#2c3e50" }}>
-                        Email
-                      </h3>
-                      <p className="text-gray-600">info@uandicoimbatore.org</p>
-                      <p className="text-gray-600">contact@uandicoimbatore.org</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(44, 62, 80, 0.05), rgba(44, 62, 80, 0.02))",
-                    border: "1px solid rgba(44, 62, 80, 0.1)"
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-full"
-                      style={{
-                        background: "linear-gradient(135deg, #2c3e50, #34495e)"
-                      }}
-                    >
-                      <Phone className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1" style={{ color: "#2c3e50" }}>
-                        Phone
-                      </h3>
-                      <p className="text-gray-600">+91 98765 43210</p>
-                      <p className="text-gray-600">+91 98765 43211</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(203, 1, 0, 0.05), rgba(44, 62, 80, 0.02))",
-                    border: "1px solid rgba(203, 1, 0, 0.1)"
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-full"
-                      style={{
-                        background: "linear-gradient(135deg, #cb0100, #2c3e50)"
-                      }}
-                    >
-                      <MapPin className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1" style={{ color: "#2c3e50" }}>
-                        Address
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed">
-                        U&I Coimbatore Trust<br />
-                        Coimbatore, Tamil Nadu<br />
-                        India - 641001
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(44, 62, 80, 0.05), rgba(44, 62, 80, 0.02))",
-                    border: "1px solid rgba(44, 62, 80, 0.1)"
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-full"
-                      style={{
-                        background: "linear-gradient(135deg, #2c3e50, #34495e)"
-                      }}
-                    >
-                      <Clock className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1" style={{ color: "#2c3e50" }}>
-                        Office Hours
-                      </h3>
-                      <p className="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
-                      <p className="text-gray-600">Saturday: 9:00 AM - 1:00 PM</p>
-                      <p className="text-gray-600">Sunday: Closed</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Social Media */}
-              <div className="mt-8 p-6 rounded-xl"
-                style={{
-                  background: "linear-gradient(135deg, rgba(203, 1, 0, 0.05), rgba(44, 62, 80, 0.05))",
-                  border: "1px solid rgba(203, 1, 0, 0.1)"
-                }}
-              >
-                <h3 className="font-bold text-lg mb-4" style={{ color: "#2c3e50" }}>
-                  Follow Us
-                </h3>
-                <div className="flex gap-4">
-                  {["Facebook", "Instagram", "Twitter", "LinkedIn"].map((social) => (
-                    <button
-                      key={social}
-                      className="px-4 py-2 rounded-lg text-white font-semibold transition-all duration-300 hover:scale-105"
-                      style={{
-                        background: "linear-gradient(135deg, #cb0100, #2c3e50)"
-                      }}
-                    >
-                      {social}
-                    </button>
-                  ))}
-                </div>
+                      <Icon className="w-5 h-5 text-[#cb0100]" strokeWidth={1.5} />
+                    </a>
+                  );
+                })}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{
-                background: "linear-gradient(135deg, #cb0100, #2c3e50)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent"
-              }}
-            >
-              Find Us
-            </h2>
-            <p className="text-gray-600 text-lg">
-              Visit us at our office in Coimbatore
-            </p>
-          </div>
-          <div className="rounded-2xl overflow-hidden shadow-xl h-96"
-            style={{
-              border: "1px solid rgba(203, 1, 0, 0.1)"
-            }}
-          >
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.5!2d76.9558!3d11.0168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDAxJzAwLjUiTiA3NsKwNTcnMjAuOSJF!5e0!3m2!1sen!2sin!4v1234567890"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
         </div>
       </section>

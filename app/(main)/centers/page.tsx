@@ -1,70 +1,15 @@
 "use client";
 
 import { MapPin, Users, Calendar, Star, Heart } from "lucide-react";
+import { centers } from "@/app/data/centersData";
+import Link from "next/link";
 
 export default function CentersPage() {
-  const centers = [
-    {
-      id: 1,
-      name: "Mount Carmel 1",
-      image: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=400&h=300&fit=crop&crop=center",
-      description: "A loving home providing care and education for children in need. Our longest-running center, Mount Carmel 1 has been a beacon of hope for over three decades.",
-      stats: "120+ Children",
-      established: "Since 1985",
-      location: "Coimbatore, Tamil Nadu",
-      programs: ["Education", "Healthcare", "Life Skills"],
-      rating: 4.9
-    },
-    {
-      id: 2,
-      name: "Mount Carmel 2",
-      image: "https://images.unsplash.com/photo-1600792170156-7fdc12ed6733?w=400&h=300&fit=crop&crop=center",
-      description: "Safe haven nurturing young minds and hearts with dedicated care. This center focuses on holistic development and academic excellence.",
-      stats: "85+ Children",
-      established: "Since 1992",
-      location: "Coimbatore, Tamil Nadu",
-      programs: ["Education", "Arts & Crafts", "Sports"],
-      rating: 4.8
-    },
-    {
-      id: 3,
-      name: "Don Bosco",
-      image: "https://images.unsplash.com/photo-1739242621239-af87dca49b5f?w=400&h=300&fit=crop&crop=center",
-      description: "Building character and providing hope for tomorrow's leaders. Don Bosco emphasizes values-based education and leadership development.",
-      stats: "95+ Children",
-      established: "Since 1978",
-      location: "Coimbatore, Tamil Nadu",
-      programs: ["Education", "Vocational Training", "Mentorship"],
-      rating: 4.9
-    },
-    {
-      id: 4,
-      name: "Mariyalaya",
-      image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop&crop=center",
-      description: "A home where children find love, support and guidance daily. Mariyalaya creates a family-like environment for every child.",
-      stats: "110+ Children",
-      established: "Since 1988",
-      location: "Coimbatore, Tamil Nadu",
-      programs: ["Education", "Counseling", "Recreation"],
-      rating: 4.7
-    },
-    {
-      id: 5,
-      name: "Open Hands",
-      image: "https://images.unsplash.com/photo-1735966329265-6b57ed8dd2ef?w=400&h=300&fit=crop&crop=center",
-      description: "Opening doors to bright futures for every child with compassion. Open Hands focuses on inclusive education and special needs support.",
-      stats: "75+ Children",
-      established: "Since 1995",
-      location: "Coimbatore, Tamil Nadu",
-      programs: ["Education", "Special Needs Support", "Therapy"],
-      rating: 4.8
-    }
-  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50/30">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 via-white to-red-50/30">
       {/* Hero Section */}
-      <section className="relative py-20 px-6 overflow-hidden">
+      <section className="relative pt-20 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1
@@ -89,103 +34,85 @@ export default function CentersPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {centers.map((center) => (
-              <div
-                key={center.id}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden"
-                style={{
-                  border: "1px solid rgba(203, 1, 0, 0.1)"
-                }}
-              >
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={center.image}
-                    alt={center.name}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                  />
-                  <div
-                    className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: "linear-gradient(135deg, rgba(203, 1, 0, 0.3), rgba(44, 62, 80, 0.3))"
-                    }}
-                  />
+              <Link href={`/centers/${center.slug}`} key={center.id} className="block">
+                <div
+                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden"
+                  style={{
+                    border: "1px solid rgba(203, 1, 0, 0.1)"
+                  }}
+                >
+                  {/* Image */}
+                  <div className="relative h-64 overflow-hidden">
+                    <img
+                      src={center.image}
+                      alt={center.name}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
+                    <div
+                      className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
+                      style={{
+                        background: "linear-gradient(135deg, rgba(203, 1, 0, 0.3), rgba(44, 62, 80, 0.3))"
+                      }}
+                    />
 
-                  {/* Badge */}
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-gray-700 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {center.established}
-                  </div>
-
-                  {/* Rating */}
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-gray-700 flex items-center gap-1">
-                    <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                    {center.rating}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3
-                    className="text-2xl font-bold mb-3"
-                    style={{
-                      color: "#2c3e50"
-                    }}
-                  >
-                    {center.name}
-                  </h3>
-
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    {center.description}
-                  </p>
-
-                  {/* Stats */}
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
-                    <div className="flex items-center gap-1">
-                      <Users className="w-4 h-4" />
-                      <span>{center.stats}</span>
+                    {/* Badge */}
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-gray-700 flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      {center.established}
                     </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin className="w-4 h-4" />
-                      <span>{center.location}</span>
+
+                    {/* Rating */}
+                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-gray-700 flex items-center gap-1">
+                      <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                      {center.rating}
                     </div>
                   </div>
 
-                  {/* Programs */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {center.programs.map((program, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 rounded-full text-xs font-medium"
-                        style={{
-                          background: "linear-gradient(135deg, rgba(203, 1, 0, 0.1), rgba(44, 62, 80, 0.1))",
-                          color: "#2c3e50"
-                        }}
-                      >
-                        {program}
-                      </span>
-                    ))}
-                  </div>
+                  {/* Content */}
+                  <div className="p-6">
+                    <h3
+                      className="text-2xl font-bold mb-3"
+                      style={{
+                        color: "#2c3e50"
+                      }}
+                    >
+                      {center.name}
+                    </h3>
 
-                  {/* CTA Button */}
-                  <button
-                    className="w-full py-2.5 rounded-lg text-white font-semibold transition-all duration-300 hover:scale-105"
-                    style={{
-                      background: "linear-gradient(135deg, #cb0100, #a50100)",
-                      boxShadow: "0 4px 15px rgba(203, 1, 0, 0.3)"
-                    }}
-                    onMouseEnter={(e) => {
-                      const target = e.target as HTMLButtonElement;
-                      target.style.background = "linear-gradient(135deg, #a50100, #8b0000)";
-                    }}
-                    onMouseLeave={(e) => {
-                      const target = e.target as HTMLButtonElement;
-                      target.style.background = "linear-gradient(135deg, #cb0100, #a50100)";
-                    }}
-                  >
-                    Learn More
-                  </button>
+                    <p className="text-gray-600 mb-4 leading-relaxed">
+                      {center.description}
+                    </p>
+
+                    {/* Stats */}
+                    <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
+                      <div className="flex items-center gap-1">
+                        <Users className="w-4 h-4" />
+                        <span>{center.stats}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        <span>{center.location}</span>
+                      </div>
+                    </div>
+
+                    {/* Programs */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {center.programs.map((program, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 rounded-full text-xs font-medium"
+                          style={{
+                            background: "linear-gradient(135deg, rgba(203, 1, 0, 0.1), rgba(44, 62, 80, 0.1))",
+                            color: "#2c3e50"
+                          }}
+                        >
+                          {program}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
