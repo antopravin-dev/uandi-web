@@ -2,9 +2,9 @@ import { centers } from '@/app/data/centersData';
 import { notFound } from 'next/navigation';
 
 type PageProps = {
-  params: {
+  params: Promise<{
     'center-slug': string;
-  };
+  }>;
 };
 
 export async function generateStaticParams() {
@@ -13,8 +13,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function CenterPage({ params }: PageProps) {
-  const slug = params['center-slug'];
+export default async function CenterPage({ params }: PageProps) {
+  const { 'center-slug': slug } = await params;
   const center = centers.find((c) => c.slug === slug);
 
   if (!center) {
