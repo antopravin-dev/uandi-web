@@ -145,7 +145,7 @@ export async function POST(request: Request) {
     if (error) {
       console.error('Resend error:', error);
       return Response.json(
-        { error: 'Failed to send email ' + error.message },
+        { error: 'Failed to send email' },
         { status: 500 }
       );
     }
@@ -155,9 +155,9 @@ export async function POST(request: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error('Error sending email',);
     return Response.json(
-      { error: 'Failed to send email catch block: ' + error },
+      { error: 'Failed to send email' },
       { status: 500 }
     );
   }
